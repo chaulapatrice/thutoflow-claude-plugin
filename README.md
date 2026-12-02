@@ -27,12 +27,49 @@ custom connector before, remove it so Claude doesn't see the same tools twice.
 
 ## Skills
 
+Skills follow a **create, read, update** pattern: one skill per action on each thing Thuto Flow manages.
+Read skills never change anything. There are no delete skills, because the server has no delete tools
+(see [Limits](#limits)).
+
+| | Create | Read | Update |
+| --- | --- | --- | --- |
+| **Courses** | `create-course` | | `update-course` |
+| **Lessons** | `create-lesson` | `read-lessons` | `update-lesson`, `reorder-lessons` |
+| **Categories** | `create-category` | `read-categories` | via `update-course` |
+| **Document types** | `create-document` | `read-documents` | via `update-course` |
+
+Categories and document types can't be changed themselves; what changes is which ones a course uses, and
+that is a course update.
+
+### Courses
+
 | Skill | What it does | Try saying |
 | --- | --- | --- |
-| `create-course` | Creates a course: details, price and billing, duration, categories, required documents, description, and optional lessons. Checks for duplicates first and confirms before creating. | "Create a 5-day Code 10 licence course for R 6 500" |
-| `edit-course` | Changes a course's name, description, price, duration, categories, required documents or image, showing a before → after first. | "Raise the AWS Cloud Practitioner price to R 3 000" |
-| `manage-lessons` | Adds, writes, edits and reorders lessons, including the lesson content (HTML, with optional diagrams). | "Add six lessons to the SQL course, outlines for now" |
-| `manage-categories-and-documents` | Lists, creates and tidies course categories and the document types students upload, and attaches them to courses. | "Make a medical report mandatory for the Code 14 course" |
+| `create-course` | Creates a course: details, price and billing, duration, categories, required documents and description. Checks for duplicates first and confirms before creating. | "Create a 5-day Code 10 licence course for R 6 500" |
+| `update-course` | Changes a course's name, description, price, duration, categories, required documents (mandatory or optional) or image, showing a before → after first. | "Raise the AWS Cloud Practitioner price to R 3 000" |
+
+### Lessons
+
+| Skill | What it does | Try saying |
+| --- | --- | --- |
+| `create-lesson` | Plans, writes (in full or as an outline) and adds a new lesson to a course; several in a row when asked. | "Add six lessons to the SQL course, outlines for now" |
+| `read-lessons` | Shows a course's lessons or one lesson's content, and checks for unwritten outlines, numbering out of step and lengths that don't add up. | "Which Code 14 lessons are still outlines?" |
+| `update-lesson` | Rewrites a lesson, finishes an outline, or fixes its title or length. | "Write lesson 3 of the SQL course in full" |
+| `reorder-lessons` | Changes the order of a course's lessons. | "Move the safety lesson to the start" |
+
+### Categories and document types
+
+| Skill | What it does | Try saying |
+| --- | --- | --- |
+| `create-category` | Creates a course category after checking nothing similar exists. | "Add a Languages category" |
+| `read-categories` | Lists and searches categories and points out duplicates. | "Which categories do we have?" |
+| `create-document` | Creates a document type students upload (e.g. certified ID copy) after checking nothing similar exists. | "Add a driver's licence copy document" |
+| `read-documents` | Lists and searches document types and points out duplicates. | "Do we have a proof of residence document?" |
+
+### Reports
+
+| Skill | What it does | Try saying |
+| --- | --- | --- |
 | `review-dashboard` | Summarises your dashboard and points out what needs attention: enrolments, revenue, balances owed, instructor workload, upcoming lessons, student progress. | "How are enrolments looking this month?" |
 | `review-finances` | Builds a one-page PDF finance report for the last six months: paid and pending per month with a chart, earnings per course, and points that need attention. | "Give me a finance report" |
 
@@ -81,9 +118,17 @@ and authenticate). After that the Thuto Flow tools and skills are ready to use.
 .mcp.json                           Thuto Flow MCP server (https://mcp.thutoflow.com/mcp)
 skills/
   create-course/SKILL.md
-  edit-course/SKILL.md
-  manage-lessons/SKILL.md
-  manage-categories-and-documents/SKILL.md
+  update-course/SKILL.md
+  create-lesson/
+    SKILL.md
+    references/lesson-format.md     Lesson HTML format, shared with update-lesson
+  read-lessons/SKILL.md
+  update-lesson/SKILL.md
+  reorder-lessons/SKILL.md
+  create-category/SKILL.md
+  read-categories/SKILL.md
+  create-document/SKILL.md
+  read-documents/SKILL.md
   review-dashboard/SKILL.md
   review-finances/
     SKILL.md

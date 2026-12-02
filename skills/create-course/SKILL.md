@@ -23,10 +23,11 @@ is visible to students as soon as it is created, so the details are confirmed wi
    (same subject, e.g. two AWS Cloud Practitioner courses), stop and ask whether to edit that one with
    `edit_course` instead. Duplicates confuse students and split enrolments.
 3. **Resolve categories.** Call `list_categories` (use `search` with a key word). Reuse a matching
-   category. Only call `create_category` when nothing fits, and say you are creating it. Names are
-   unique regardless of case.
+   category. Only call `create_category` when nothing fits, named as in the `create-category` skill, and
+   say you are creating it. Names are unique regardless of case.
 4. **Resolve required documents.** Call `list_documents` and reuse existing types (e.g. "Medical Report",
-   "Curriculum Vitae (CV)"). Only call `create_document` for a genuinely new type. Decide `is_mandatory`
+   "Curriculum Vitae (CV)"). Only call `create_document` for a genuinely new type, named as in the
+   `create-document` skill. Decide `is_mandatory`
    per document: mandatory only when the course cannot start without it (e.g. a medical report for a
    heavy-vehicle licence).
 5. **Write the description** (rules below).
@@ -92,48 +93,8 @@ K53 test."
 
 ## Adding lessons (when the user asks)
 
-Use `add_lesson` once per lesson, in order. Lessons are appended to the end of the course.
-
-- `title`: "Lesson N: Topic", e.g. "Lesson 3: AWS Global Infrastructure".
-- `duration`: the lesson's length in seconds (60 minutes = 3600).
-- `description`: the lesson content as HTML, shown to enrolled students.
-- Students already enrolled get every new lesson immediately. On a course with enrolments, tell the
-  user before adding lessons.
-- Before adding, call `get_course` and check which lessons already exist, so nothing is added twice.
-- To fix a lesson use `edit_lesson`; to change the order use `reorder_lessons` with every lesson id
-  exactly once.
-
-### Lesson HTML
-
-Use only these tags: `p`, `h3`, `ul`, `ol`, `li`, `strong`, `em`, and inline `svg` for diagrams.
-No scripts, iframes, inline styles on text, or external images.
-
-A full lesson follows this structure:
-
-```html
-<p><strong>Week 1 · Topic area</strong> · 60 minutes</p>
-<p>One short paragraph: why this lesson matters and what the student will be able to do.</p>
-<h3>What you will learn</h3>
-<ul><li>…</li></ul>
-<h3>1. First section</h3>
-<p>…</p>
-<!-- optional inline SVG diagram -->
-<h3>Lab / Practical</h3>
-<ol><li>…</li></ol>
-<h3>Key terms</h3>
-<ul><li><strong>Term:</strong> plain definition.</li></ul>
-<h3>Tips</h3>
-<ul><li>…</li></ul>
-```
-
-An outline lesson (planned but not yet written in full) is the first line plus a bullet list of what it
-will cover. Say clearly to the user which lessons are full and which are outlines.
-
-Diagrams: inline `svg` with a `viewBox`, `width="100%"`, a `role="img"` and an `aria-label`, readable
-text of at least 11px, and the course's colours. Draw only facts stated in the lesson.
-
-Content that needs an expert check before students see it (languages other than English, legal or safety
-rules, exam facts that change): write it, then tell the user it needs review by a qualified person.
+Use the `create-lesson` skill once the course exists. It covers planning, writing the lesson content
+and adding lessons in order.
 
 ## After creating
 

@@ -1,5 +1,5 @@
 ---
-name: edit-course
+name: update-course
 description: Change an existing Thuto Flow course with the Thuto Flow tools (its name, description, price, duration, categories, required documents or image). Use when the user asks to edit, update, rename, reprice, recategorise or fix a course on Thuto Flow.
 ---
 
@@ -17,8 +17,8 @@ students straight away, so the change is shown to the user and confirmed before 
 3. **Work out the change.** Only the fields that change are sent; leave the rest out.
    - Lists replace, they do not add. `categories` and `documents_required` replace the **whole** list
      when given. To add or remove one item, send the current list with that item added or removed.
-   - New categories or documents: resolve them as in the `manage-categories-and-documents` skill
-     (reuse before create).
+   - New categories or documents: find them with the `read-categories` / `read-documents` skills and
+     create only when nothing fits (`create-category` / `create-document`).
 4. **Confirm.** Show a before → after for each field that changes, and the consequences (below).
    Wait for a yes.
 5. **Apply** with `edit_course` (slug + `changes`).
@@ -50,7 +50,7 @@ The rules for name, description, duration, price and image are the same as when 
 
 ## What this skill does not do
 
-- Lessons: use the `manage-lessons` skill.
+- Lessons: use the `create-lesson`, `read-lessons`, `update-lesson` or `reorder-lessons` skill.
 - Deleting or hiding a course: there is no tool for it. Tell the user to do it in the Thuto Flow admin.
 
 ## After editing
