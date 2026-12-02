@@ -2,7 +2,8 @@
   "mcpServers": {
     "thutoflow": {
       "type": "http",
-      "url": "https://thutoflow.com/mcp"
+      "url": "https://mcp.thutoflow.com/mcp",
+      "oauth": { "clientId": "mqnIYI51NF1KuJt9ofzR1R3kXtADsB5pdOBauRBk", "callbackPort": 33418 }
     }
   }
 }
