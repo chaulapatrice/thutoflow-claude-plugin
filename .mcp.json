@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "thutoflow": {
+      "type": "http",
+      "url": "https://thutoflow.com/mcp"
+    }
+  }
+}

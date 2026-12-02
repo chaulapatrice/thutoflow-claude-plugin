@@ -1,0 +1,11 @@
+{
+  "name": "thutoflow",
+  "description": "Build and manage Thuto Flow courses with Claude: create courses and lessons, organise categories and required documents, and check enrolments and finances.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Patrice Chaula",
+    "url": "https://patricechaula.co.za"
+  },
+  "homepage": "https://thutoflow.com",
+  "keywords": ["thutoflow", "courses", "lms", "education", "training"]
+}
