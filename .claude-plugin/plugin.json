@@ -7,5 +7,9 @@
     "url": "https://patricechaula.co.za"
   },
   "homepage": "https://thutoflow.com",
-  "keywords": ["thutoflow", "courses", "lms", "education", "training"]
+  "keywords": ["thutoflow", "courses", "lms", "education", "training"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://github.com/chaulapatrice/thutoflow-claude-plugin#readme",
+  "supportUrl": "https://thutoflow.com/contact-us",
+  "privacyPolicyUrl": "https://thutoflow.com/privacy-policy"
 }
