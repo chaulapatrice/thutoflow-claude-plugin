@@ -9,7 +9,7 @@
   "homepage": "https://thutoflow.com",
   "license": "MIT",
   "keywords": ["thutoflow", "courses", "lms", "education", "training"],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/chaulapatrice/thutoflow-claude-plugin#readme",
   "supportUrl": "https://thutoflow.com/contact-us",
   "privacyPolicyUrl": "https://thutoflow.com/privacy-policy"
