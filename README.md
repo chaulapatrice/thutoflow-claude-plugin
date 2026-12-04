@@ -22,8 +22,7 @@ custom connector before, remove it so Claude doesn't see the same tools twice.
   | Dashboard | Any signed-in user (Administrator, instructor or student; the content depends on the role) |
   | Finance report | Administrator (their company) or SuperAdministrator (all companies) |
 
-- **For the finance PDF only:** Python 3 and the `reportlab` library (`pip install reportlab`). Claude
-  installs it when it is missing.
+- **For the finance PDF only:** a way for Claude to make PDFs, such as the pdf skill.
 
 ## Skills
 
@@ -132,7 +131,7 @@ skills/
   review-dashboard/SKILL.md
   review-finances/
     SKILL.md
-    scripts/finance_report.py       Builds the finance PDF from the server's data
+    references/report-layout.md     Layout of the finance PDF
 ```
 
 ## Author
