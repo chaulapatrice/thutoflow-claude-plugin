@@ -8,9 +8,11 @@
 Usage:
     python finance_report.py --data finance.json --out thutoflow-finance-report.pdf \
         --summary "Two or three sentences of headline findings." \
-        --attention "One point that needs attention." --attention "Another."
+        --attention "One point that needs attention." --attention "Another." \
+        --scope "Platform-wide"
 
 finance.json is the result of the get_finance_summary tool, saved as it was returned.
+--scope labels whose finances these are (a company's name, or "Platform-wide"; default "Company").
 Months missing from the data (no payments) are shown as zero; the current month is marked "to date".
 Needs reportlab (pip install reportlab, or run with `uv run`).
 """
@@ -387,7 +389,7 @@ def table(rows, widths, numeric_from, total_row=False, zebra=True, extra=()):
 
 # ---------- pages ----------
 
-def page_decorations(period):
+def page_decorations(period, scope):
     generated = f"Generated {date.today().day} {date.today():%B %Y}"
 
     def first(canvas, doc):
@@ -404,7 +406,7 @@ def page_decorations(period):
         canvas.drawString(MARGIN + canvas.stringWidth("thuto", BOLD, 11), PAGE_H - 11 * mm, "flow")
         canvas.setFont(FONT, 8)
         canvas.setFillColor(colors.HexColor("#B9D3E2"))
-        canvas.drawRightString(PAGE_W - MARGIN, PAGE_H - 11 * mm, "PLATFORM-WIDE · CONFIDENTIAL")
+        canvas.drawRightString(PAGE_W - MARGIN, PAGE_H - 11 * mm, f"{scope.upper()} · CONFIDENTIAL")
         # title
         canvas.setFillColor(WHITE)
         canvas.setFont(BOLD, 21)
@@ -483,7 +485,7 @@ def build(args):
     if args.attention:
         story += [KeepTogether(section("Needs attention", st) + [attention_box(args.attention, st)])]
 
-    first, later = page_decorations(period)
+    first, later = page_decorations(period, args.scope)
     doc = BaseDocTemplate(args.out, pagesize=A4, title="Thuto Flow finance report", author="Thuto Flow",
                           leftMargin=MARGIN, rightMargin=MARGIN, topMargin=MARGIN, bottomMargin=20 * mm)
     first_frame = Frame(MARGIN, 20 * mm, CONTENT_W, PAGE_H - BAND_H - 8 * mm - 20 * mm, id="first",
@@ -500,6 +502,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", required=True, help="get_finance_summary result saved as JSON")
     ap.add_argument("--out", default="thutoflow-finance-report.pdf")
+    ap.add_argument("--scope", default="Company",
+                    help='Whose finances these are: a company name, or "Platform-wide" (default "Company")')
     ap.add_argument("--summary", action="append", default=[], help="A paragraph of findings (repeatable)")
     ap.add_argument("--attention", action="append", default=[], help="A point that needs attention (repeatable)")
     build(ap.parse_args())

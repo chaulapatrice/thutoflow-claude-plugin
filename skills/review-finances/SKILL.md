@@ -1,22 +1,24 @@
 ---
 name: review-finances
-description: Produce Thuto Flow's platform-wide finance report as a PDF for the last six months (total paid, total pending, paid and pending per month, and earnings per course). SuperAdministrators only. Use when the user asks about Thuto Flow revenue, payments, unpaid or pending amounts, earnings by course, or a finance report across the platform.
+description: Produce a Thuto Flow finance report as a PDF for the last six months (total paid, total pending, paid and pending per month, and earnings per course). An Administrator's covers their own company; a SuperAdministrator's covers every company. Use when the user asks about Thuto Flow revenue, payments, unpaid or pending amounts, earnings by course, or a finance report for their company or the platform.
 ---
 
 # Thuto Flow finance report (PDF)
 
-`get_finance_summary` returns platform-wide finances for the last six months. Only SuperAdministrators
-can call it. The report is delivered as a **PDF**, built with the bundled script
+`get_finance_summary` returns finances for the last six months. What it covers depends on who is signed
+in: an Administrator gets their own company's figures only; a SuperAdministrator gets every company's
+together (platform-wide). Instructors and students can't call it. The report is delivered as a **PDF**, built with the bundled script
 `scripts/finance_report.py` so every report has the same layout: headline figures, a paid/pending chart
 and table per month, earnings per course, and points that need attention.
 
 ## Workflow
 
 1. Call `get_finance_summary`.
-2. **If it is refused** (the user is not a SuperAdministrator), say so plainly and fall back to the
-   `review-dashboard` skill: an Administrator's dashboard has revenue this and last month, the outstanding
-   balance, pending invoices and 6 months of revenue for their own company. Don't build the PDF from
-   dashboard data.
+2. **If it is refused** (the user is an instructor or a student), say so plainly: finance reports are
+   for Administrators. Don't build the PDF from dashboard data.
+   - The figures can't be split another way: an Administrator can't see another company's, and a
+     SuperAdministrator's are always all companies together. Say so if a SuperAdministrator asks for
+     one company's report.
 3. **Quick question** (e.g. "how much is pending?"): answer in the conversation with the numbers, then
    offer the PDF in one line. Anything asking for a report, overview or summary gets the PDF.
 4. **Save the data.** Write the tool result, unchanged, to a JSON file in a temporary folder
@@ -28,8 +30,12 @@ and table per month, earnings per course, and points that need attention.
    python scripts/finance_report.py --data finance.json \
      --out thutoflow-finance-report-YYYY-MM-DD.pdf \
      --summary "First paragraph." --summary "Second paragraph." \
-     --attention "First point." --attention "Second point."
+     --attention "First point." --attention "Second point." \
+     --scope "Platform-wide"
    ```
+
+   - `--scope` labels the report: `"Platform-wide"` for a SuperAdministrator; for an Administrator, their
+     company's name if it is known from the conversation, otherwise leave it out (it prints "Company").
 
    - Run it with the path to this skill's `scripts/` folder.
    - The script fills months the tool leaves out (no payments) with zeros across the six-month window,
@@ -77,4 +83,6 @@ Rules:
 
 ## Handling
 
-The PDF's footer marks it confidential.
+The PDF's footer marks it confidential. In the findings and the reply, say "your company" for an
+Administrator's report and "across the platform" for a SuperAdministrator's, so it is clear whose
+figures they are.

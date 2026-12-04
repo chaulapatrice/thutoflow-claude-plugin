@@ -20,7 +20,7 @@ custom connector before, remove it so Claude doesn't see the same tools twice.
   | --- | --- |
   | Create or edit courses, lessons, categories and document types | Administrator |
   | Dashboard | Any signed-in user (Administrator, instructor or student; the content depends on the role) |
-  | Platform-wide finance report | SuperAdministrator |
+  | Finance report | Administrator (their company) or SuperAdministrator (all companies) |
 
 - **For the finance PDF only:** Python 3 and the `reportlab` library (`pip install reportlab`). Claude
   installs it when it is missing.
@@ -71,7 +71,7 @@ that is a course update.
 | Skill | What it does | Try saying |
 | --- | --- | --- |
 | `review-dashboard` | Summarises your dashboard and points out what needs attention: enrolments, revenue, balances owed, instructor workload, upcoming lessons, student progress. | "How are enrolments looking this month?" |
-| `review-finances` | Builds a one-page PDF finance report for the last six months: paid and pending per month with a chart, earnings per course, and points that need attention. | "Give me a finance report" |
+| `review-finances` | Builds a one-page PDF finance report for the last six months (your company's, or the whole platform's for a SuperAdministrator): paid and pending per month with a chart, earnings per course, and points that need attention. | "Give me a finance report" |
 
 Claude picks the right skill from what you ask; you don't need to name it.
 
