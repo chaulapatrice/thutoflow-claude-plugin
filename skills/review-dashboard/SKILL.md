@@ -68,4 +68,5 @@ Lead with the next lesson, then progress per course and any balance owed. Be enc
 - The dashboard holds personal data (student names, balances). Keep it in the conversation; don't put it
   anywhere shared unless the user asks.
 
-For platform-wide finances across companies (SuperAdministrators), use the `review-finances` skill.
+For a finance report (paid and pending per month, earnings per course) for an Administrator's company,
+or across all companies for a SuperAdministrator, use the `review-finances` skill.
